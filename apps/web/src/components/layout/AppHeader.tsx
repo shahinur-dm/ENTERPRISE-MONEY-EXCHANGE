@@ -84,7 +84,7 @@ export function AppHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200/90 bg-white/95 px-4 sm:px-6 backdrop-blur-md">
+    <header className="sticky top-0 z-30 shrink-0 flex h-16 w-full items-center justify-between border-b border-slate-200/90 bg-white/95 px-4 sm:px-6 backdrop-blur-md">
       {/* 1. Left: Mobile Hamburger & Desktop Breadcrumbs */}
       <div className="flex items-center space-x-3 sm:space-x-4">
         {/* Mobile Hamburger Toggle Button (min 44px tap target) */}

@@ -18,7 +18,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <I18nProvider>
-      <div className="flex min-h-screen bg-[#F5F7FB] text-slate-900 font-sans antialiased overflow-x-hidden">
+      <div className="flex h-screen w-full bg-[#F5F7FB] text-slate-900 font-sans antialiased overflow-hidden">
         {/* 1. Desktop Fixed Sidebar (hidden on < lg) */}
         <AppSidebar />
 
@@ -29,7 +29,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         />
 
         {/* 3. Main Content Container */}
-        <div className="flex flex-1 flex-col min-w-0 overflow-x-hidden">
+        <div className="flex flex-1 flex-col h-full min-w-0 overflow-y-auto overflow-x-hidden">
           {/* Top Header */}
           <AppHeader onMenuToggle={() => setMobileMenuOpen(true)} />
 

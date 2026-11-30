@@ -140,7 +140,7 @@ export function AppSidebar({ className }: AppSidebarProps) {
     <aside
       aria-label="Desktop Main Navigation"
       className={cn(
-        'hidden lg:flex flex-col shrink-0 min-h-screen bg-[#111827] text-white transition-all duration-300 ease-in-out border-r border-slate-800/80 sticky top-0 h-screen select-none z-40',
+        'hidden lg:flex flex-col shrink-0 h-full bg-[#111827] text-white transition-all duration-300 ease-in-out border-r border-slate-800/80 select-none z-40',
         collapsed ? 'w-[76px]' : 'w-[260px]',
         className
       )}

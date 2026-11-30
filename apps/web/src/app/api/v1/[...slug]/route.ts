@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import mongoose from 'mongoose';
 import Decimal from 'decimal.js';
 import { connectDB } from '@/lib/db';
+import { RmService } from '@/lib/rm-service';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,62 @@ export async function GET(req: NextRequest, { params }: { params: { slug: string
 
     const slugPath = (params.slug || []).join('/');
     const url = new URL(req.url);
+
+    // 0. RM SYSTEM SPECIFIC ENDPOINTS
+    if (slugPath === 'rm/dashboard') {
+      const data = await RmService.getDashboard();
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/today') {
+      const date = url.searchParams.get('date') || undefined;
+      const data = await RmService.getTodaySummary(date);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/customers') {
+      const search = url.searchParams.get('search') || undefined;
+      const data = await RmService.getCustomers(search);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath.startsWith('rm/customers/') && slugPath.endsWith('/ledger')) {
+      const id = slugPath.split('/')[2];
+      const data = await RmService.getCustomerLedger(id);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/buyers') {
+      const search = url.searchParams.get('search') || undefined;
+      const data = await RmService.getBuyers(search);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath.startsWith('rm/buyers/') && slugPath.endsWith('/ledger')) {
+      const id = slugPath.split('/')[2];
+      const data = await RmService.getBuyerLedger(id);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/stock') {
+      const data = await RmService.getStockDetails();
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/cash') {
+      const data = await RmService.getCashDetails();
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/reports') {
+      const type = url.searchParams.get('type') || 'daily_collection';
+      const startDate = url.searchParams.get('startDate') || undefined;
+      const endDate = url.searchParams.get('endDate') || undefined;
+      const partyId = url.searchParams.get('partyId') || undefined;
+      const search = url.searchParams.get('search') || undefined;
+      const data = await RmService.getReports(type, { startDate, endDate, partyId, search });
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
 
     // 1. /api/v1/currency/parties
     if (slugPath === 'currency/parties') {
@@ -343,6 +400,72 @@ export async function POST(req: NextRequest, { params }: { params: { slug: strin
 
     const slugPath = (params.slug || []).join('/');
     const body = await req.json().catch(() => ({}));
+
+    // 0. RM SYSTEM SPECIFIC POST ACTIONS
+    if (slugPath === 'rm/collection') {
+      const data = await RmService.recordCollection(body);
+      return NextResponse.json({
+        success: true,
+        statusCode: 201,
+        message: 'RM সংগ্রহ সফলভাবে সম্পন্ন হয়েছে (RM Collection recorded successfully)',
+        data,
+      });
+    }
+
+    if (slugPath === 'rm/sale') {
+      const data = await RmService.recordSale(body);
+      return NextResponse.json({
+        success: true,
+        statusCode: 201,
+        message: 'RM বিক্রি সফলভাবে সম্পন্ন হয়েছে (RM Sale recorded successfully)',
+        data,
+      });
+    }
+
+    if (slugPath === 'rm/customers/payment') {
+      const data = await RmService.recordCustomerPayment(body);
+      return NextResponse.json({
+        success: true,
+        statusCode: 200,
+        message: 'গ্রাহককে টাকা পরিশোধ সফলভাবে সম্পন্ন হয়েছে',
+        data,
+      });
+    }
+
+    if (slugPath === 'rm/buyers/receipt') {
+      const data = await RmService.recordBuyerReceipt(body);
+      return NextResponse.json({
+        success: true,
+        statusCode: 200,
+        message: 'ক্রেতার কাছ থেকে টাকা গ্রহণ সফলভাবে সম্পন্ন হয়েছে',
+        data,
+      });
+    }
+
+    if (slugPath === 'rm/reversal') {
+      const data = await RmService.reverseTransaction(body);
+      return NextResponse.json({ success: true, statusCode: 200, data });
+    }
+
+    if (slugPath === 'rm/stock/adjust') {
+      const data = await RmService.adjustStock(body);
+      return NextResponse.json({ success: true, statusCode: 200, message: data.message, data });
+    }
+
+    if (slugPath === 'rm/expense') {
+      const data = await RmService.recordExpense(body);
+      return NextResponse.json({ success: true, statusCode: 201, message: data.message, data });
+    }
+
+    if (slugPath === 'rm/transfer') {
+      const data = await RmService.recordTransfer(body);
+      return NextResponse.json({ success: true, statusCode: 200, message: data.message, data });
+    }
+
+    if (slugPath === 'rm/closing') {
+      const data = await RmService.recordDailyClosing(body);
+      return NextResponse.json({ success: true, statusCode: 201, message: data.message, data });
+    }
 
     // 1. POST /api/v1/auth/login
     if (slugPath === 'auth/login') {

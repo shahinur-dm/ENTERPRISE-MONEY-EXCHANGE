@@ -86,15 +86,8 @@ export function MobileSidebar({ isOpen, onClose }: MobileSidebarProps) {
   const { t } = useI18n();
   const pathname = usePathname();
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    'FOREIGN EXCHANGE': true,
-    'PARTY MANAGEMENT': true,
-    'FINANCIAL MANAGEMENT': true,
-    'CONTROLS & RECONCILIATIONS': true,
-    'REPORTS & STATEMENTS': true,
-    'CROSS-BORDER OPERATIONS': false,
-    'FINANCIAL ACCOUNTING': false,
-    'RISK & GOVERNANCE': false,
-    'SYSTEM ADMINISTRATION': false,
+    'প্রধান মেনু': true,
+    'অন্যান্য হিসাব ও সেবা': false,
   });
 
   // Close when pathname changes (user navigated to a new page)

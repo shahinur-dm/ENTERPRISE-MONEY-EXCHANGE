@@ -93,15 +93,8 @@ export function AppSidebar({ className }: AppSidebarProps) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
-    'FOREIGN EXCHANGE': true,
-    'PARTY MANAGEMENT': true,
-    'FINANCIAL MANAGEMENT': true,
-    'CONTROLS & RECONCILIATIONS': true,
-    'REPORTS & STATEMENTS': true,
-    'CROSS-BORDER OPERATIONS': false,
-    'FINANCIAL ACCOUNTING': false,
-    'RISK & GOVERNANCE': false,
-    'SYSTEM ADMINISTRATION': false,
+    'প্রধান মেনু': true,
+    'অন্যান্য হিসাব ও সেবা': false,
   });
 
   // Load collapsed preference from localStorage
